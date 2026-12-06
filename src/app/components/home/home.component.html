@@ -1,0 +1,69 @@
+<section class="p-5 mb-4 bg-white rounded-3 border">
+  <h1 class="display-5 fw-bold">London Property Sales</h1>
+  <p class="lead">Search 39,537 London properties sold in 2026, see their sales history and reviews, and compare prices across boroughs.</p>
+
+  <form class="row g-3 align-items-end" (ngSubmit)="search()">
+    <div class="col-md-5">
+      <label for="homeDistrict" class="form-label">Borough</label>
+      <select id="homeDistrict" class="form-select" name="district" [(ngModel)]="district">
+        <option value="">Any borough</option>
+        @for (d of districts; track d) {
+          <option [value]="d">{{ d | titlecase }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label for="homeType" class="form-label">Property type</label>
+      <select id="homeType" class="form-select" name="propertyType" [(ngModel)]="propertyType">
+        <option value="">Any type</option>
+        @for (t of propertyTypes; track t) {
+          <option [value]="t">{{ t | titlecase }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-3 d-grid">
+      <button type="submit" class="btn btn-primary">Search properties</button>
+    </div>
+  </form>
+</section>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 card-title">Search and filter</h2>
+        <p class="card-text">Filter by borough, postcode, type, tenure, bedrooms and price, then sort and page through the results.</p>
+        <a routerLink="/properties" class="btn btn-outline-primary">Browse properties</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 card-title">Sales history and reviews</h2>
+        <p class="card-text">See every recorded sale of a property and read reviews. Log in to write your own.</p>
+        @if (!auth.isLoggedIn()) {
+          <a routerLink="/register" class="btn btn-outline-primary">Create an account</a>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5 card-title">Market analytics</h2>
+        <p class="card-text">Compare average prices by borough and property type, and follow the monthly trend.</p>
+        @if (auth.isLoggedIn()) {
+          <a routerLink="/analytics" class="btn btn-outline-primary">View analytics</a>
+        } @else {
+          <a routerLink="/login" class="btn btn-outline-primary">Log in to view</a>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="text-muted small mt-4">
+  Contains HM Land Registry data (c) Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.
+  Bedrooms, bathrooms, floor area and features are generated sample data.
+</p>

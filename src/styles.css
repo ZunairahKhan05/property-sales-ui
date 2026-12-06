@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+body {
+  padding-top: 70px;
+  background-color: #f8f9fa;
+}
+
+.property-card {
+  transition: box-shadow 0.2s;
+}
+
+.property-card:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
