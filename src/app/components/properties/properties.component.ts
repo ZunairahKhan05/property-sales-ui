@@ -4,10 +4,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CurrencyPipe, DatePipe, TitleCasePipe } from '@angular/common';
 import { WebService } from '../../services/web.service';
 import { DISTRICTS, PROPERTY_TYPES, SORT_OPTIONS, TENURES } from '../../shared/constants';
+import { PropertyIconPipe } from '../../pipes/property-icon.pipe';
 
 @Component({
   selector: 'app-properties',
-  imports: [FormsModule, RouterLink, CurrencyPipe, DatePipe, TitleCasePipe],
+  imports: [FormsModule, RouterLink, CurrencyPipe, DatePipe, TitleCasePipe, PropertyIconPipe],
   templateUrl: './properties.component.html',
   styleUrl: './properties.component.css'
 })
