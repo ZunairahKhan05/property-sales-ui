@@ -5,10 +5,11 @@ import { CurrencyPipe, DatePipe, TitleCasePipe } from '@angular/common';
 import { WebService } from '../../services/web.service';
 import { DISTRICTS, PROPERTY_TYPES, SORT_OPTIONS, TENURES } from '../../shared/constants';
 import { PropertyIconPipe } from '../../pipes/property-icon.pipe';
+import { PropertyImagePipe } from '../../pipes/property-image.pipe';
 
 @Component({
   selector: 'app-properties',
-  imports: [FormsModule, RouterLink, CurrencyPipe, DatePipe, TitleCasePipe, PropertyIconPipe],
+  imports: [FormsModule, RouterLink, CurrencyPipe, DatePipe, TitleCasePipe, PropertyIconPipe, PropertyImagePipe],
   templateUrl: './properties.component.html',
   styleUrl: './properties.component.css'
 })

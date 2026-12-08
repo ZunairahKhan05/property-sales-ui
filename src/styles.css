@@ -1,9 +1,91 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
+:root {
+  --forest: #1e3a2b;
+  --green: #2d6a4f;
+  --gold: #e9c46a;
+  --cream: #f7f5ee;
+  --bs-body-bg: #f7f5ee;
+  --bs-body-color: #1f2a24;
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-secondary-color: #55605a;
+  --bs-primary: #2d6a4f;
+  --bs-primary-rgb: 45, 106, 79;
+  --bs-link-color: #2d6a4f;
+  --bs-link-color-rgb: 45, 106, 79;
+  --bs-link-hover-color: #1e3a2b;
+  --bs-link-hover-color-rgb: 30, 58, 43;
+}
+
 body {
   padding-top: 70px;
-  background-color: #f8f9fa;
+  background-color: var(--cream);
+  overflow-x: hidden;
+}
+
+h1, .h1, .h3, .display-4, .display-5, .navbar-brand, .footer-brand, .section-title {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.navbar.fixed-top,
+.navbar.bg-dark {
+  background-color: var(--forest) !important;
+}
+
+.navbar .nav-link.active {
+  color: var(--gold) !important;
+}
+
+.btn-primary {
+  --bs-btn-bg: #2d6a4f;
+  --bs-btn-border-color: #2d6a4f;
+  --bs-btn-hover-bg: #1e3a2b;
+  --bs-btn-hover-border-color: #1e3a2b;
+  --bs-btn-active-bg: #1e3a2b;
+  --bs-btn-active-border-color: #1e3a2b;
+  --bs-btn-disabled-bg: #2d6a4f;
+  --bs-btn-disabled-border-color: #2d6a4f;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #2d6a4f;
+  --bs-btn-border-color: #2d6a4f;
+  --bs-btn-hover-bg: #2d6a4f;
+  --bs-btn-hover-border-color: #2d6a4f;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #1e3a2b;
+  --bs-btn-active-border-color: #1e3a2b;
+  --bs-btn-active-color: #fff;
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: #dcb04f;
+  border-color: #dcb04f;
+  color: var(--forest);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 0.25rem rgba(45, 106, 79, 0.25);
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+.badge.text-bg-light {
+  background-color: #fff !important;
+  color: var(--forest) !important;
 }
 
 .property-card {
@@ -11,8 +93,8 @@ body {
 }
 
 .property-card:hover {
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
+  box-shadow: 0 0.75rem 1.5rem rgba(30, 58, 43, 0.15) !important;
+  transform: translateY(-3px);
 }
 
 .skip-link {
@@ -21,7 +103,7 @@ body {
   left: 1rem;
   z-index: 2000;
   padding: 0.5rem 1rem;
-  background: #0d6efd;
+  background: var(--forest);
   color: #fff;
   border-radius: 0.25rem;
 }
@@ -36,8 +118,9 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #ffbf47;
+  outline: 3px solid var(--forest);
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--gold);
 }
 
 @media (prefers-reduced-motion: reduce) {

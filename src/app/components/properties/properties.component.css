@@ -1,12 +1,19 @@
-.type-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background-color: #e7f1ff;
-  color: #0d6efd;
-  font-size: 1.3rem;
+.card-img-wrap {
+  position: relative;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.img-label {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  background: rgba(30, 58, 43, 0.85);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
 }

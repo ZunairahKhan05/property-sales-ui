@@ -82,30 +82,29 @@
   <div class="row g-3">
     @for (p of properties; track p._id) {
       <div class="col-md-6 col-lg-4">
-        <article class="card h-100 property-card border-0 shadow-sm">
+              <article class="card h-100 property-card border-0 shadow-sm overflow-hidden">
+          <div class="card-img-wrap">
+            <img [src]="p.property_type | propertyImage" class="card-img-top" alt="" loading="lazy">
+            <span class="img-label">Illustrative image</span>
+          </div>
           <div class="card-body">
-            <div class="d-flex align-items-start gap-3">
-              <span class="type-icon" aria-hidden="true">
-                <i class="bi" [class]="'bi ' + (p.property_type | propertyIcon)"></i>
+            <h2 class="h6 card-title mb-1">
+              {{ p.address.saon | titlecase }} {{ p.address.paon | titlecase }} {{ p.address.street | titlecase }}
+            </h2>
+            <p class="card-text text-muted small mb-2">
+              <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ p.address.district | titlecase }}, {{ p.address.postcode }}
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge text-bg-light border">
+                <i class="bi me-1" [class]="'bi me-1 ' + (p.property_type | propertyIcon)" aria-hidden="true"></i>{{ p.property_type | titlecase }}
               </span>
-              <div>
-                <h2 class="h6 card-title mb-1">
-                    {{ p.address.saon | titlecase }} {{ p.address.paon | titlecase }} {{ p.address.street | titlecase }}
-                </h2>
-                <p class="card-text text-muted small mb-2">
-                  <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ p.address.district | titlecase }}, {{ p.address.postcode }}
-                </p>
-              </div>
-            </div>
-            <div class="d-flex flex-wrap gap-1 mb-2">
-              <span class="badge text-bg-light border">{{ p.property_type | titlecase }}</span>
               <span class="badge text-bg-light border">{{ p.tenure | titlecase }}</span>
               <span class="badge text-bg-light border">
                 <i class="bi bi-door-open me-1" aria-hidden="true"></i>{{ p.details.bedrooms }} bed
               </span>
             </div>
             @if (p.latest_sale) {
-              <p class="card-text fs-5 fw-bold text-primary mb-0">
+              <p class="card-text fs-4 fw-bold text-primary mb-0">
                 {{ p.latest_sale.price | currency:'GBP':'symbol':'1.0-0' }}
               </p>
               <p class="card-text text-muted small mb-0">
@@ -117,7 +116,7 @@
           </div>
           <div class="card-footer bg-white border-0 pt-0 pb-3">
             <a class="btn btn-sm btn-outline-primary" [routerLink]="['/properties', p._id]">
-                View details<span class="visually-hidden"> for {{ p.address.paon | titlecase }} {{ p.address.street | titlecase }}</span>
+              View details<span class="visually-hidden"> for {{ p.address.paon | titlecase }} {{ p.address.street | titlecase }}</span>
               <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
             </a>
           </div>

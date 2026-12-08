@@ -1,0 +1,45 @@
+.site-footer {
+  background-color: var(--forest);
+  color: #f7f5ee;
+  margin-top: 4rem;
+}
+
+.footer-brand {
+  color: #fff;
+}
+
+.footer-text,
+.footer-small {
+  color: rgba(247, 245, 238, 0.85);
+}
+
+.footer-small {
+  font-size: 0.85rem;
+}
+
+.footer-heading {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.site-footer li {
+  margin-bottom: 0.4rem;
+}
+
+.site-footer a {
+  color: #f7f5ee;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.footer-rule {
+  border-color: rgba(247, 245, 238, 0.25);
+  margin: 2rem 0 1.25rem;
+}

@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
+import { TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { TitleCasePipe } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { DISTRICTS, PROPERTY_TYPES } from '../../shared/constants';
+import { PropertyImagePipe } from '../../pipes/property-image.pipe';
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule, RouterLink, TitleCasePipe],
+  imports: [FormsModule, RouterLink, TitleCasePipe, PropertyImagePipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

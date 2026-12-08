@@ -1,69 +1,127 @@
-<section class="p-5 mb-4 bg-white rounded-3 border">
-  <h1 class="display-5 fw-bold">London Property Sales</h1>
-  <p class="lead">Search 39,537 London properties sold in 2026, see their sales history and reviews, and compare prices across boroughs.</p>
-
-  <form class="row g-3 align-items-end" (ngSubmit)="search()">
-    <div class="col-md-5">
-      <label for="homeDistrict" class="form-label">Borough</label>
-      <select id="homeDistrict" class="form-select" name="district" [(ngModel)]="district">
-        <option value="">Any borough</option>
-        @for (d of districts; track d) {
-          <option [value]="d">{{ d | titlecase }}</option>
-        }
-      </select>
-    </div>
-    <div class="col-md-4">
-      <label for="homeType" class="form-label">Property type</label>
-      <select id="homeType" class="form-select" name="propertyType" [(ngModel)]="propertyType">
-        <option value="">Any type</option>
-        @for (t of propertyTypes; track t) {
-          <option [value]="t">{{ t | titlecase }}</option>
-        }
-      </select>
-    </div>
-    <div class="col-md-3 d-grid">
-      <button type="submit" class="btn btn-primary">Search properties</button>
-    </div>
-  </form>
+<section class="hero mb-5" aria-labelledby="hero-title">
+  <img class="hero-img" src="images/london.jpg" alt="">
+  <div class="hero-overlay"></div>
+  <div class="hero-content p-4 p-md-5">
+    <p class="hero-kicker">
+      <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>All 33 London boroughs · 2026 sales
+    </p>
+    <h1 id="hero-title" class="display-4 mb-3">Find out what London homes really sell for</h1>
+    <p class="lead mb-4">
+      Search over 39,500 recorded sales, read reviews from people who know the street, and compare prices across the city.
+    </p>
+    <form class="search-panel" (ngSubmit)="search()" aria-label="Quick property search">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+          <label for="homeDistrict" class="form-label">Borough</label>
+          <select id="homeDistrict" class="form-select form-select-lg" name="district" [(ngModel)]="district">
+            <option value="">Any borough</option>
+            @for (d of districts; track d) {
+              <option [value]="d">{{ d | titlecase }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="homeType" class="form-label">Property type</label>
+          <select id="homeType" class="form-select form-select-lg" name="propertyType" [(ngModel)]="propertyType">
+            <option value="">Any type</option>
+            @for (t of propertyTypes; track t) {
+              <option [value]="t">{{ t | titlecase }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-3 d-grid">
+          <button type="submit" class="btn btn-gold btn-lg">
+            <i class="bi bi-search me-2" aria-hidden="true"></i>Search
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
 </section>
 
-<div class="row g-4">
-  <div class="col-md-4">
-    <div class="card h-100">
-      <div class="card-body">
-        <h2 class="h5 card-title">Search and filter</h2>
-        <p class="card-text">Filter by borough, postcode, type, tenure, bedrooms and price, then sort and page through the results.</p>
-        <a routerLink="/properties" class="btn btn-outline-primary">Browse properties</a>
+<section class="mb-5" aria-label="Key facts">
+  <div class="row g-3 text-center">
+    <div class="col-6 col-md-3">
+      <div class="stat">
+        <span class="stat-value">39,500+</span>
+        <span class="stat-label">Recorded sales</span>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat">
+        <span class="stat-value">33</span>
+        <span class="stat-label">London boroughs</span>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat">
+        <span class="stat-value">2026</span>
+        <span class="stat-label">Latest sale prices</span>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat">
+        <span class="stat-value">Free</span>
+        <span class="stat-label">Open government data</span>
       </div>
     </div>
   </div>
-  <div class="col-md-4">
-    <div class="card h-100">
-      <div class="card-body">
-        <h2 class="h5 card-title">Sales history and reviews</h2>
-        <p class="card-text">See every recorded sale of a property and read reviews. Log in to write your own.</p>
-        @if (!auth.isLoggedIn()) {
-          <a routerLink="/register" class="btn btn-outline-primary">Create an account</a>
-        }
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4">
-    <div class="card h-100">
-      <div class="card-body">
-        <h2 class="h5 card-title">Market analytics</h2>
-        <p class="card-text">Compare average prices by borough and property type, and follow the monthly trend.</p>
-        @if (auth.isLoggedIn()) {
-          <a routerLink="/analytics" class="btn btn-outline-primary">View analytics</a>
-        } @else {
-          <a routerLink="/login" class="btn btn-outline-primary">Log in to view</a>
-        }
-      </div>
-    </div>
-  </div>
-</div>
+</section>
 
-<p class="text-muted small mt-4">
-  Contains HM Land Registry data (c) Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.
-  Bedrooms, bathrooms, floor area and features are generated sample data.
-</p>
+<section class="mb-5" aria-labelledby="types-title">
+  <h2 id="types-title" class="section-title h3 mb-3">Browse by property type</h2>
+  <div class="row g-3">
+    @for (t of propertyTypes; track t) {
+      <div class="col-6 col-md-4 col-lg">
+        <a class="type-tile" [routerLink]="['/properties']" [queryParams]="{ property_type: t }">
+          <img [src]="t | propertyImage" alt="" loading="lazy">
+          <span class="type-name">{{ t | titlecase }}</span>
+        </a>
+      </div>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="features-title">
+  <h2 id="features-title" class="section-title h3 mb-3">Everything you need before you buy or sell</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-2">
+        <div class="card-body">
+          <span class="feature-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+          <h3 class="h5 mt-3">Search and filter</h3>
+          <p class="text-muted">Filter by borough, postcode, type, tenure, bedrooms and price, then sort and page through the results.</p>
+          <a class="btn btn-outline-primary" routerLink="/properties">Browse properties</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-2">
+        <div class="card-body">
+          <span class="feature-icon" aria-hidden="true"><i class="bi bi-clock-history"></i></span>
+          <h3 class="h5 mt-3">Sales history and reviews</h3>
+          <p class="text-muted">See every recorded sale of a property and read reviews. Log in to write your own.</p>
+          @if (auth.isLoggedIn()) {
+            <a class="btn btn-outline-primary" routerLink="/properties">Find a property to review</a>
+          } @else {
+            <a class="btn btn-outline-primary" routerLink="/register">Create an account</a>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-2">
+        <div class="card-body">
+          <span class="feature-icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
+          <h3 class="h5 mt-3">Market analytics</h3>
+          <p class="text-muted">Compare average prices by borough and property type, and follow the monthly trend.</p>
+          @if (auth.isLoggedIn()) {
+            <a class="btn btn-outline-primary" routerLink="/analytics">View analytics</a>
+          } @else {
+            <a class="btn btn-outline-primary" routerLink="/login">Log in to view</a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
