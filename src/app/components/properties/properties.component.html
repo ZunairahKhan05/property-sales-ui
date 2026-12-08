@@ -74,7 +74,7 @@
   @if (loading) {
     <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Loading properties...
   } @else {
-    {{ total }} properties found
+    {{ total | number }} properties found
   }
 </p>
 
