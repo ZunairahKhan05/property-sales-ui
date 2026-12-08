@@ -12,7 +12,7 @@
           <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/properties" routerLinkActive="active">Properties</a>
+              <a class="nav-link" routerLink="/properties" routerLinkActive="active" [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }">Properties</a>
         </li>
         @if (auth.isLoggedIn()) {
           <li class="nav-item">

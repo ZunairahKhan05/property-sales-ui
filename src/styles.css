@@ -80,7 +80,20 @@ h1, .h1, .h3, .display-4, .display-5, .navbar-brand, .footer-brand, .section-tit
 }
 
 .card {
+  --bs-card-bg: #fff;
   border-radius: 1rem;
+}
+
+.progress {
+  --bs-progress-bg: #e6e3d8;
+}
+
+.progress-bar {
+  background-color: var(--green);
+}
+
+.progress-bar.bg-success {
+  background-color: var(--forest) !important;
 }
 
 .badge.text-bg-light {
@@ -121,6 +134,11 @@ textarea:focus-visible {
   outline: 3px solid var(--forest);
   outline-offset: 2px;
   box-shadow: 0 0 0 5px var(--gold);
+}
+
+.form-control,
+.form-select {
+  background-color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
