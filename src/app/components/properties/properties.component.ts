@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CurrencyPipe, DatePipe, TitleCasePipe, DecimalPipe } from '@angular/common';
 import { WebService } from '../../services/web.service';
 import { DISTRICTS, PROPERTY_TYPES, SORT_OPTIONS, TENURES } from '../../shared/constants';
@@ -18,6 +18,7 @@ export class PropertiesComponent implements OnInit {
   propertyTypes = PROPERTY_TYPES;
   tenures = TENURES;
   sortOptions = SORT_OPTIONS;
+  pageSizes = [9, 18, 36];
 
   filters: any = this.emptyFilters();
   properties: any[] = [];
@@ -27,12 +28,16 @@ export class PropertiesComponent implements OnInit {
   loading = false;
   errorMessage = '';
 
-  constructor(private webService: WebService, private route: ActivatedRoute) {}
+  constructor(private webService: WebService, private route: ActivatedRoute, private router: Router) {}
 
   ngOnInit() {
     const query = this.route.snapshot.queryParamMap;
-    this.filters.district = query.get('district') ?? '';
-    this.filters.property_type = query.get('property_type') ?? '';
+    for (const key of Object.keys(this.filters)) {
+      this.filters[key] = query.get(key) ?? '';
+    }
+    this.page = Number(query.get('pn')) || 1;
+    const size = Number(query.get('ps'));
+    this.pageSize = this.pageSizes.includes(size) ? size : 9;
     this.loadProperties();
   }
 
@@ -43,9 +48,26 @@ export class PropertiesComponent implements OnInit {
     };
   }
 
+  updateUrl() {
+    const queryParams: any = {};
+    for (const [key, value] of Object.entries(this.filters)) {
+      if (value !== '' && value !== null && value !== undefined) {
+        queryParams[key] = value;
+      }
+    }
+    if (this.page > 1) {
+      queryParams.pn = this.page;
+    }
+    if (this.pageSize !== 9) {
+      queryParams.ps = this.pageSize;
+    }
+    this.router.navigate([], { relativeTo: this.route, queryParams, replaceUrl: true });
+  }
+
   loadProperties() {
     this.loading = true;
     this.errorMessage = '';
+    this.updateUrl();
     this.webService.getProperties({ ...this.filters, pn: this.page, ps: this.pageSize }).subscribe({
       next: (response) => {
         this.properties = response.results;

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { PropertiesComponent } from './properties.component';
 import { WebService } from '../../services/web.service';
@@ -47,5 +47,13 @@ describe('PropertiesComponent', () => {
     component.search();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('min_price cannot be greater than max_price');
+  });
+
+    it('puts the search into the address bar', () => {
+    const router = TestBed.inject(Router);
+    spyOn(router, 'navigate').and.returnValue(Promise.resolve(true));
+    component.filters.district = 'CAMDEN';
+    component.search();
+    expect(router.navigate).toHaveBeenCalledWith([], jasmine.objectContaining({ queryParams: { district: 'CAMDEN' } }));
   });
 });

@@ -5,10 +5,11 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CurrencyPipe, DatePipe, DecimalPipe, TitleCasePipe } from '@angular/common';
 import { WebService } from '../../services/web.service';
 import { AuthService } from '../../services/auth.service';
+import { PropertyImagePipe } from '../../pipes/property-image.pipe';
 
 @Component({
   selector: 'app-property-detail',
-  imports: [FormsModule, RouterLink, CurrencyPipe, DatePipe, DecimalPipe, TitleCasePipe],
+  imports: [FormsModule, RouterLink, CurrencyPipe, DatePipe, DecimalPipe, TitleCasePipe, PropertyImagePipe],
   templateUrl: './property-detail.component.html',
   styleUrl: './property-detail.component.css'
 })

@@ -1,15 +1,20 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from './components/navbar/navbar.component';
-import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
-import { FooterComponent } from './components/footer/footer.component';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { AppComponent } from './app.component';
 
-@Component({
-  selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, ConfirmDialogComponent, FooterComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
-})
-export class AppComponent {
-  title = 'property-sales-ui';
-}
+describe('AppComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AppComponent],
+      providers: [provideRouter([]), provideHttpClient()]
+    }).compileComponents();
+  });
+
+  it('creates the app with the navbar and footer', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-navbar')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('app-footer')).toBeTruthy();
+  });
+});
