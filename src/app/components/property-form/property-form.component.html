@@ -1,4 +1,4 @@
-<a [routerLink]="id ? ['/properties', id] : ['/properties']" class="btn btn-link px-0 mb-2">&larr; Back</a>
+<a [routerLink]="id ? ['/properties', id] : ['/properties']" class="btn btn-sm btn-outline-primary mb-3"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back</a>
 <h1 class="h3 mb-3">{{ id ? 'Edit property' : 'Add a property' }}</h1>
 
 @if (errorMessage) {

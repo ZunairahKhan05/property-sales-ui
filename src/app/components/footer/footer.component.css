@@ -8,13 +8,9 @@
   color: #fff;
 }
 
-.footer-text,
-.footer-small {
+.footer-text {
   color: rgba(247, 245, 238, 0.85);
-}
-
-.footer-small {
-  font-size: 0.85rem;
+  max-width: 26rem;
 }
 
 .footer-heading {
@@ -22,11 +18,11 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--gold);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
 }
 
 .site-footer li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .site-footer a {
@@ -39,7 +35,12 @@
   text-decoration: underline;
 }
 
-.footer-rule {
-  border-color: rgba(247, 245, 238, 0.25);
-  margin: 2rem 0 1.25rem;
+.footer-bottom {
+  background-color: #152a1f;
+  border-top: 1px solid rgba(247, 245, 238, 0.12);
+}
+
+.footer-small {
+  font-size: 0.82rem;
+  color: rgba(247, 245, 238, 0.8);
 }

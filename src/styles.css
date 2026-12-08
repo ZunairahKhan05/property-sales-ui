@@ -141,6 +141,11 @@ textarea:focus-visible {
   background-color: #fff;
 }
 
+.navbar .nav-link,
+.navbar-text {
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
