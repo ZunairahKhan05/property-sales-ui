@@ -190,6 +190,8 @@
 </div>
                         <div>        <code><a href="../components/ConfirmDialogComponent.html" target="_self" >ConfirmDialogComponent</a></code>
 </div>
+                        <div>        <code><a href="../components/FooterComponent.html" target="_self" >FooterComponent</a></code>
+</div>
                 </td>
             </tr>
 
@@ -241,6 +243,9 @@
                                 </li>
                                 <li>
                                             <code><a href="../components/ConfirmDialogComponent.html" target="_self" >ConfirmDialogComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/FooterComponent.html" target="_self" >FooterComponent</a></code>
                                 </li>
                         </ul>
                 </div>
@@ -310,7 +315,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/app.component.ts:13</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/app.component.ts:14</a></div>
                         </td>
                     </tr>
 
@@ -327,10 +332,11 @@
 import { RouterOutlet } from &#x27;@angular/router&#x27;;
 import { NavbarComponent } from &#x27;./components/navbar/navbar.component&#x27;;
 import { ConfirmDialogComponent } from &#x27;./components/confirm-dialog/confirm-dialog.component&#x27;;
+import { FooterComponent } from &#x27;./components/footer/footer.component&#x27;;
 
 @Component({
   selector: &#x27;app-root&#x27;,
-  imports: [RouterOutlet, NavbarComponent, ConfirmDialogComponent],
+  imports: [RouterOutlet, NavbarComponent, ConfirmDialogComponent, FooterComponent],
   templateUrl: &#x27;./app.component.html&#x27;,
   styleUrl: &#x27;./app.component.css&#x27;
 })
@@ -340,10 +346,12 @@ export class AppComponent {
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;app-navbar&gt;&lt;/app-navbar&gt;
-&lt;main class&#x3D;&quot;container py-4&quot;&gt;
+        <pre class="line-numbers"><code class="language-html">&lt;a class&#x3D;&quot;skip-link&quot; href&#x3D;&quot;#main-content&quot;&gt;Skip to main content&lt;/a&gt;
+&lt;app-navbar&gt;&lt;/app-navbar&gt;
+&lt;main id&#x3D;&quot;main-content&quot; class&#x3D;&quot;container py-4&quot; tabindex&#x3D;&quot;-1&quot;&gt;
   &lt;router-outlet&gt;&lt;/router-outlet&gt;
 &lt;/main&gt;
+&lt;app-footer&gt;&lt;/app-footer&gt;
 &lt;app-confirm-dialog&gt;&lt;/app-confirm-dialog&gt;</code></pre>
     </div>
 
@@ -379,8 +387,8 @@ export class AppComponent {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><app-navbar></app-navbar><main class="container py-4">  <router-outlet></router-outlet></main><app-confirm-dialog></app-confirm-dialog></div>'
-    var COMPONENTS = [{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NavbarComponent', 'selector': 'app-navbar'},{'name': 'PropertiesComponent', 'selector': 'app-properties'},{'name': 'PropertyDetailComponent', 'selector': 'app-property-detail'},{'name': 'PropertyFormComponent', 'selector': 'app-property-form'},{'name': 'RegisterComponent', 'selector': 'app-register'}];
+        var COMPONENT_TEMPLATE = '<div><a class="skip-link" href="#main-content">Skip to main content</a><app-navbar></app-navbar><main id="main-content" class="container py-4" tabindex="-1">  <router-outlet></router-outlet></main><app-footer></app-footer><app-confirm-dialog></app-confirm-dialog></div>'
+    var COMPONENTS = [{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NavbarComponent', 'selector': 'app-navbar'},{'name': 'PropertiesComponent', 'selector': 'app-properties'},{'name': 'PropertyDetailComponent', 'selector': 'app-property-detail'},{'name': 'PropertyFormComponent', 'selector': 'app-property-form'},{'name': 'RegisterComponent', 'selector': 'app-register'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'AppComponent'};
 </script>

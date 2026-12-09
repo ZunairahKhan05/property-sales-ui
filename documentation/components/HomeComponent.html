@@ -190,6 +190,8 @@
 </div>
                         <div>        <code><a href="https://angular.dev/api/common/TitleCasePipe" target="_blank" >TitleCasePipe</a></code>
 </div>
+                        <div>    <code>PropertyImagePipe</code>
+</div>
                 </td>
             </tr>
 
@@ -241,6 +243,9 @@
                                 </li>
                                 <li>
                                             <code><a href="https://angular.dev/api/common/TitleCasePipe" target="_blank" >TitleCasePipe</a></code>
+                                </li>
+                                <li>
+                                        <code>PropertyImagePipe</code>
                                 </li>
                         </ul>
                 </div>
@@ -320,7 +325,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/home/home.component.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/home/home.component.ts:19</a></div>
                             </td>
                         </tr>
 
@@ -399,8 +404,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="22"
-                                    class="link-to-prism">src/app/components/home/home.component.ts:22</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="23"
+                                    class="link-to-prism">src/app/components/home/home.component.ts:23</a></div>
                         </td>
                     </tr>
 
@@ -443,7 +448,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/home/home.component.ts:20</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/components/home/home.component.ts:21</a></div>
                         </td>
                     </tr>
 
@@ -474,7 +479,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/home/home.component.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/home/home.component.ts:18</a></div>
                         </td>
                     </tr>
 
@@ -505,7 +510,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/home/home.component.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/home/home.component.ts:16</a></div>
                         </td>
                     </tr>
 
@@ -536,7 +541,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/home/home.component.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/home/home.component.ts:19</a></div>
                         </td>
                     </tr>
 
@@ -567,7 +572,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/home/home.component.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/home/home.component.ts:17</a></div>
                         </td>
                     </tr>
 
@@ -581,15 +586,16 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { TitleCasePipe } from &#x27;@angular/common&#x27;;
 import { FormsModule } from &#x27;@angular/forms&#x27;;
 import { Router, RouterLink } from &#x27;@angular/router&#x27;;
-import { TitleCasePipe } from &#x27;@angular/common&#x27;;
 import { AuthService } from &#x27;../../services/auth.service&#x27;;
 import { DISTRICTS, PROPERTY_TYPES } from &#x27;../../shared/constants&#x27;;
+import { PropertyImagePipe } from &#x27;../../pipes/property-image.pipe&#x27;;
 
 @Component({
   selector: &#x27;app-home&#x27;,
-  imports: [FormsModule, RouterLink, TitleCasePipe],
+  imports: [FormsModule, RouterLink, TitleCasePipe, PropertyImagePipe],
   templateUrl: &#x27;./home.component.html&#x27;,
   styleUrl: &#x27;./home.component.css&#x27;
 })
@@ -613,82 +619,256 @@ export class HomeComponent {
     </div>
 
     <div class="tab-pane fade " id="templateData">
-        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;p-5 mb-4 bg-white rounded-3 border&quot;&gt;
-  &lt;h1 class&#x3D;&quot;display-5 fw-bold&quot;&gt;London Property Sales&lt;/h1&gt;
-  &lt;p class&#x3D;&quot;lead&quot;&gt;Search 39,537 London properties sold in 2026, see their sales history and reviews, and compare prices across boroughs.&lt;/p&gt;
-
-  &lt;form class&#x3D;&quot;row g-3 align-items-end&quot; (ngSubmit)&#x3D;&quot;search()&quot;&gt;
-    &lt;div class&#x3D;&quot;col-md-5&quot;&gt;
-      &lt;label for&#x3D;&quot;homeDistrict&quot; class&#x3D;&quot;form-label&quot;&gt;Borough&lt;/label&gt;
-      &lt;select id&#x3D;&quot;homeDistrict&quot; class&#x3D;&quot;form-select&quot; name&#x3D;&quot;district&quot; [(ngModel)]&#x3D;&quot;district&quot;&gt;
-        &lt;option value&#x3D;&quot;&quot;&gt;Any borough&lt;/option&gt;
-        @for (d of districts; track d) {
-          &lt;option [value]&#x3D;&quot;d&quot;&gt;{{ d | titlecase }}&lt;/option&gt;
-        }
-      &lt;/select&gt;
-    &lt;/div&gt;
-    &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
-      &lt;label for&#x3D;&quot;homeType&quot; class&#x3D;&quot;form-label&quot;&gt;Property type&lt;/label&gt;
-      &lt;select id&#x3D;&quot;homeType&quot; class&#x3D;&quot;form-select&quot; name&#x3D;&quot;propertyType&quot; [(ngModel)]&#x3D;&quot;propertyType&quot;&gt;
-        &lt;option value&#x3D;&quot;&quot;&gt;Any type&lt;/option&gt;
-        @for (t of propertyTypes; track t) {
-          &lt;option [value]&#x3D;&quot;t&quot;&gt;{{ t | titlecase }}&lt;/option&gt;
-        }
-      &lt;/select&gt;
-    &lt;/div&gt;
-    &lt;div class&#x3D;&quot;col-md-3 d-grid&quot;&gt;
-      &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn btn-primary&quot;&gt;Search properties&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/form&gt;
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;hero mb-5&quot; aria-labelledby&#x3D;&quot;hero-title&quot;&gt;
+  &lt;img class&#x3D;&quot;hero-img&quot; src&#x3D;&quot;images/london.jpg&quot; alt&#x3D;&quot;&quot;&gt;
+  &lt;div class&#x3D;&quot;hero-overlay&quot;&gt;&lt;/div&gt;
+  &lt;div class&#x3D;&quot;hero-content p-4 p-md-5&quot;&gt;
+    &lt;p class&#x3D;&quot;hero-kicker&quot;&gt;
+      &lt;i class&#x3D;&quot;bi bi-geo-alt me-1&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;All 33 London boroughs · 2026 sales
+    &lt;/p&gt;
+    &lt;h1 id&#x3D;&quot;hero-title&quot; class&#x3D;&quot;display-4 mb-3&quot;&gt;Find out what London homes really sell for&lt;/h1&gt;
+    &lt;p class&#x3D;&quot;lead mb-4&quot;&gt;
+      Search over 39,500 recorded sales, read reviews from people who know the street, and compare prices across the city.
+    &lt;/p&gt;
+    &lt;form class&#x3D;&quot;search-panel&quot; (ngSubmit)&#x3D;&quot;search()&quot; aria-label&#x3D;&quot;Quick property search&quot;&gt;
+      &lt;div class&#x3D;&quot;row g-2 align-items-end&quot;&gt;
+        &lt;div class&#x3D;&quot;col-md-5&quot;&gt;
+          &lt;label for&#x3D;&quot;homeDistrict&quot; class&#x3D;&quot;form-label&quot;&gt;Borough&lt;/label&gt;
+          &lt;select id&#x3D;&quot;homeDistrict&quot; class&#x3D;&quot;form-select form-select-lg&quot; name&#x3D;&quot;district&quot; [(ngModel)]&#x3D;&quot;district&quot;&gt;
+            &lt;option value&#x3D;&quot;&quot;&gt;Any borough&lt;/option&gt;
+            @for (d of districts; track d) {
+              &lt;option [value]&#x3D;&quot;d&quot;&gt;{{ d | titlecase }}&lt;/option&gt;
+            }
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+          &lt;label for&#x3D;&quot;homeType&quot; class&#x3D;&quot;form-label&quot;&gt;Property type&lt;/label&gt;
+          &lt;select id&#x3D;&quot;homeType&quot; class&#x3D;&quot;form-select form-select-lg&quot; name&#x3D;&quot;propertyType&quot; [(ngModel)]&#x3D;&quot;propertyType&quot;&gt;
+            &lt;option value&#x3D;&quot;&quot;&gt;Any type&lt;/option&gt;
+            @for (t of propertyTypes; track t) {
+              &lt;option [value]&#x3D;&quot;t&quot;&gt;{{ t | titlecase }}&lt;/option&gt;
+            }
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-md-3 d-grid&quot;&gt;
+          &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn btn-gold btn-lg&quot;&gt;
+            &lt;i class&#x3D;&quot;bi bi-search me-2&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/i&gt;Search
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
 &lt;/section&gt;
 
-&lt;div class&#x3D;&quot;row g-4&quot;&gt;
-  &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
-    &lt;div class&#x3D;&quot;card h-100&quot;&gt;
-      &lt;div class&#x3D;&quot;card-body&quot;&gt;
-        &lt;h2 class&#x3D;&quot;h5 card-title&quot;&gt;Search and filter&lt;/h2&gt;
-        &lt;p class&#x3D;&quot;card-text&quot;&gt;Filter by borough, postcode, type, tenure, bedrooms and price, then sort and page through the results.&lt;/p&gt;
-        &lt;a routerLink&#x3D;&quot;/properties&quot; class&#x3D;&quot;btn btn-outline-primary&quot;&gt;Browse properties&lt;/a&gt;
+&lt;section class&#x3D;&quot;mb-5&quot; aria-label&#x3D;&quot;Key facts&quot;&gt;
+  &lt;div class&#x3D;&quot;row g-3 text-center&quot;&gt;
+    &lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;
+      &lt;div class&#x3D;&quot;stat&quot;&gt;
+        &lt;span class&#x3D;&quot;stat-value&quot;&gt;39,500+&lt;/span&gt;
+        &lt;span class&#x3D;&quot;stat-label&quot;&gt;Recorded sales&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;
+      &lt;div class&#x3D;&quot;stat&quot;&gt;
+        &lt;span class&#x3D;&quot;stat-value&quot;&gt;33&lt;/span&gt;
+        &lt;span class&#x3D;&quot;stat-label&quot;&gt;London boroughs&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;
+      &lt;div class&#x3D;&quot;stat&quot;&gt;
+        &lt;span class&#x3D;&quot;stat-value&quot;&gt;2026&lt;/span&gt;
+        &lt;span class&#x3D;&quot;stat-label&quot;&gt;Latest sale prices&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-6 col-md-3&quot;&gt;
+      &lt;div class&#x3D;&quot;stat&quot;&gt;
+        &lt;span class&#x3D;&quot;stat-value&quot;&gt;Free&lt;/span&gt;
+        &lt;span class&#x3D;&quot;stat-label&quot;&gt;Open government data&lt;/span&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
-    &lt;div class&#x3D;&quot;card h-100&quot;&gt;
-      &lt;div class&#x3D;&quot;card-body&quot;&gt;
-        &lt;h2 class&#x3D;&quot;h5 card-title&quot;&gt;Sales history and reviews&lt;/h2&gt;
-        &lt;p class&#x3D;&quot;card-text&quot;&gt;See every recorded sale of a property and read reviews. Log in to write your own.&lt;/p&gt;
-        @if (!auth.isLoggedIn()) {
-          &lt;a routerLink&#x3D;&quot;/register&quot; class&#x3D;&quot;btn btn-outline-primary&quot;&gt;Create an account&lt;/a&gt;
-        }
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
-    &lt;div class&#x3D;&quot;card h-100&quot;&gt;
-      &lt;div class&#x3D;&quot;card-body&quot;&gt;
-        &lt;h2 class&#x3D;&quot;h5 card-title&quot;&gt;Market analytics&lt;/h2&gt;
-        &lt;p class&#x3D;&quot;card-text&quot;&gt;Compare average prices by borough and property type, and follow the monthly trend.&lt;/p&gt;
-        @if (auth.isLoggedIn()) {
-          &lt;a routerLink&#x3D;&quot;/analytics&quot; class&#x3D;&quot;btn btn-outline-primary&quot;&gt;View analytics&lt;/a&gt;
-        } @else {
-          &lt;a routerLink&#x3D;&quot;/login&quot; class&#x3D;&quot;btn btn-outline-primary&quot;&gt;Log in to view&lt;/a&gt;
-        }
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
+&lt;/section&gt;
 
-&lt;p class&#x3D;&quot;text-muted small mt-4&quot;&gt;
-  Contains HM Land Registry data (c) Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.
-  Bedrooms, bathrooms, floor area and features are generated sample data.
-&lt;/p&gt;</code></pre>
+&lt;section class&#x3D;&quot;mb-5&quot; aria-labelledby&#x3D;&quot;types-title&quot;&gt;
+  &lt;h2 id&#x3D;&quot;types-title&quot; class&#x3D;&quot;section-title h3 mb-3&quot;&gt;Browse by property type&lt;/h2&gt;
+  &lt;div class&#x3D;&quot;row g-3&quot;&gt;
+    @for (t of propertyTypes; track t) {
+      &lt;div class&#x3D;&quot;col-6 col-md-4 col-lg&quot;&gt;
+        &lt;a class&#x3D;&quot;type-tile&quot; [routerLink]&#x3D;&quot;[&#x27;/properties&#x27;]&quot; [queryParams]&#x3D;&quot;{ property_type: t }&quot;&gt;
+          &lt;img [src]&#x3D;&quot;t | propertyImage&quot; alt&#x3D;&quot;&quot; loading&#x3D;&quot;lazy&quot;&gt;
+          &lt;span class&#x3D;&quot;type-name&quot;&gt;{{ t | titlecase }}&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+    }
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby&#x3D;&quot;features-title&quot;&gt;
+  &lt;h2 id&#x3D;&quot;features-title&quot; class&#x3D;&quot;section-title h3 mb-3&quot;&gt;Everything you need before you buy or sell&lt;/h2&gt;
+  &lt;div class&#x3D;&quot;row g-4&quot;&gt;
+    &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+      &lt;div class&#x3D;&quot;card h-100 border-0 shadow-sm p-2&quot;&gt;
+        &lt;div class&#x3D;&quot;card-body&quot;&gt;
+          &lt;span class&#x3D;&quot;feature-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;i class&#x3D;&quot;bi bi-search&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;h3 class&#x3D;&quot;h5 mt-3&quot;&gt;Search and filter&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;text-muted&quot;&gt;Filter by borough, postcode, type, tenure, bedrooms and price, then sort and page through the results.&lt;/p&gt;
+          &lt;a class&#x3D;&quot;btn btn-outline-primary&quot; routerLink&#x3D;&quot;/properties&quot;&gt;Browse properties&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+      &lt;div class&#x3D;&quot;card h-100 border-0 shadow-sm p-2&quot;&gt;
+        &lt;div class&#x3D;&quot;card-body&quot;&gt;
+          &lt;span class&#x3D;&quot;feature-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;i class&#x3D;&quot;bi bi-clock-history&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;h3 class&#x3D;&quot;h5 mt-3&quot;&gt;Sales history and reviews&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;text-muted&quot;&gt;See every recorded sale of a property and read reviews. Log in to write your own.&lt;/p&gt;
+          @if (auth.isLoggedIn()) {
+            &lt;a class&#x3D;&quot;btn btn-outline-primary&quot; routerLink&#x3D;&quot;/properties&quot;&gt;Find a property to review&lt;/a&gt;
+          } @else {
+            &lt;a class&#x3D;&quot;btn btn-outline-primary&quot; routerLink&#x3D;&quot;/register&quot;&gt;Create an account&lt;/a&gt;
+          }
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+      &lt;div class&#x3D;&quot;card h-100 border-0 shadow-sm p-2&quot;&gt;
+        &lt;div class&#x3D;&quot;card-body&quot;&gt;
+          &lt;span class&#x3D;&quot;feature-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;i class&#x3D;&quot;bi bi-graph-up-arrow&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+          &lt;h3 class&#x3D;&quot;h5 mt-3&quot;&gt;Market analytics&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;text-muted&quot;&gt;Compare average prices by borough and property type, and follow the monthly trend.&lt;/p&gt;
+          @if (auth.isLoggedIn()) {
+            &lt;a class&#x3D;&quot;btn btn-outline-primary&quot; routerLink&#x3D;&quot;/analytics&quot;&gt;View analytics&lt;/a&gt;
+          } @else {
+            &lt;a class&#x3D;&quot;btn btn-outline-primary&quot; routerLink&#x3D;&quot;/login&quot;&gt;Log in to view&lt;/a&gt;
+          }
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
     </div>
 
     <div class="tab-pane fade " id="styleData">
                 <p class="comment">
                     <code>./home.component.css</code>
                 </p>
-                <pre class="line-numbers"><code class="language-scss"></code></pre>
+                <pre class="line-numbers"><code class="language-scss">.hero {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  min-height: 460px;
+  margin-top: -0.75rem;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(30, 58, 43, 0.92) 0%, rgba(30, 58, 43, 0.7) 60%, rgba(30, 58, 43, 0.45) 100%);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 820px;
+}
+
+.hero-kicker {
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hero .lead {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.search-panel {
+  background: #fff;
+  color: var(--forest);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+}
+
+.search-panel .form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.stat {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.25rem 0.5rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(30, 58, 43, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-family: &quot;Playfair Display&quot;, Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.stat-label {
+  color: #55605a;
+  font-size: 0.9rem;
+}
+
+.type-tile {
+  position: relative;
+  display: block;
+  border-radius: 1rem;
+  overflow: hidden;
+  height: 180px;
+  text-decoration: none;
+}
+
+.type-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.type-tile:hover img {
+  transform: scale(1.06);
+}
+
+.type-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 1rem 0.75rem;
+  background: linear-gradient(transparent, rgba(30, 58, 43, 0.95));
+  color: #fff;
+  font-weight: 600;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background-color: #e3efe8;
+  color: var(--green);
+  font-size: 1.5rem;
+}</code></pre>
     </div>
 
     <div class="tab-pane fade " id="tree">
@@ -716,8 +896,8 @@ export class HomeComponent {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><section class="p-5 mb-4 bg-white rounded-3 border">  <h1 class="display-5 fw-bold">London Property Sales</h1>  <p class="lead">Search 39,537 London properties sold in 2026, see their sales history and reviews, and compare prices across boroughs.</p>  <form class="row g-3 align-items-end" (ngSubmit)="search()">    <div class="col-md-5">      <label for="homeDistrict" class="form-label">Borough</label>      <select id="homeDistrict" class="form-select" name="district" [(ngModel)]="district">        <option value="">Any borough</option>        @for (d of districts; track d) {          <option [value]="d">{{ d | titlecase }}</option>        }      </select>    </div>    <div class="col-md-4">      <label for="homeType" class="form-label">Property type</label>      <select id="homeType" class="form-select" name="propertyType" [(ngModel)]="propertyType">        <option value="">Any type</option>        @for (t of propertyTypes; track t) {          <option [value]="t">{{ t | titlecase }}</option>        }      </select>    </div>    <div class="col-md-3 d-grid">      <button type="submit" class="btn btn-primary">Search properties</button>    </div>  </form></section><div class="row g-4">  <div class="col-md-4">    <div class="card h-100">      <div class="card-body">        <h2 class="h5 card-title">Search and filter</h2>        <p class="card-text">Filter by borough, postcode, type, tenure, bedrooms and price, then sort and page through the results.</p>        <a routerLink="/properties" class="btn btn-outline-primary">Browse properties</a>      </div>    </div>  </div>  <div class="col-md-4">    <div class="card h-100">      <div class="card-body">        <h2 class="h5 card-title">Sales history and reviews</h2>        <p class="card-text">See every recorded sale of a property and read reviews. Log in to write your own.</p>        @if (!auth.isLoggedIn()) {          <a routerLink="/register" class="btn btn-outline-primary">Create an account</a>        }      </div>    </div>  </div>  <div class="col-md-4">    <div class="card h-100">      <div class="card-body">        <h2 class="h5 card-title">Market analytics</h2>        <p class="card-text">Compare average prices by borough and property type, and follow the monthly trend.</p>        @if (auth.isLoggedIn()) {          <a routerLink="/analytics" class="btn btn-outline-primary">View analytics</a>        } @else {          <a routerLink="/login" class="btn btn-outline-primary">Log in to view</a>        }      </div>    </div>  </div></div><p class="text-muted small mt-4">  Contains HM Land Registry data (c) Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.  Bedrooms, bathrooms, floor area and features are generated sample data.</p></div>'
-    var COMPONENTS = [{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NavbarComponent', 'selector': 'app-navbar'},{'name': 'PropertiesComponent', 'selector': 'app-properties'},{'name': 'PropertyDetailComponent', 'selector': 'app-property-detail'},{'name': 'PropertyFormComponent', 'selector': 'app-property-form'},{'name': 'RegisterComponent', 'selector': 'app-register'}];
+        var COMPONENT_TEMPLATE = '<div><section class="hero mb-5" aria-labelledby="hero-title">  <img class="hero-img" src="images/london.jpg" alt="">  <div class="hero-overlay"></div>  <div class="hero-content p-4 p-md-5">    <p class="hero-kicker">      <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>All 33 London boroughs · 2026 sales    </p>    <h1 id="hero-title" class="display-4 mb-3">Find out what London homes really sell for</h1>    <p class="lead mb-4">      Search over 39,500 recorded sales, read reviews from people who know the street, and compare prices across the city.    </p>    <form class="search-panel" (ngSubmit)="search()" aria-label="Quick property search">      <div class="row g-2 align-items-end">        <div class="col-md-5">          <label for="homeDistrict" class="form-label">Borough</label>          <select id="homeDistrict" class="form-select form-select-lg" name="district" [(ngModel)]="district">            <option value="">Any borough</option>            @for (d of districts; track d) {              <option [value]="d">{{ d | titlecase }}</option>            }          </select>        </div>        <div class="col-md-4">          <label for="homeType" class="form-label">Property type</label>          <select id="homeType" class="form-select form-select-lg" name="propertyType" [(ngModel)]="propertyType">            <option value="">Any type</option>            @for (t of propertyTypes; track t) {              <option [value]="t">{{ t | titlecase }}</option>            }          </select>        </div>        <div class="col-md-3 d-grid">          <button type="submit" class="btn btn-gold btn-lg">            <i class="bi bi-search me-2" aria-hidden="true"></i>Search          </button>        </div>      </div>    </form>  </div></section><section class="mb-5" aria-label="Key facts">  <div class="row g-3 text-center">    <div class="col-6 col-md-3">      <div class="stat">        <span class="stat-value">39,500+</span>        <span class="stat-label">Recorded sales</span>      </div>    </div>    <div class="col-6 col-md-3">      <div class="stat">        <span class="stat-value">33</span>        <span class="stat-label">London boroughs</span>      </div>    </div>    <div class="col-6 col-md-3">      <div class="stat">        <span class="stat-value">2026</span>        <span class="stat-label">Latest sale prices</span>      </div>    </div>    <div class="col-6 col-md-3">      <div class="stat">        <span class="stat-value">Free</span>        <span class="stat-label">Open government data</span>      </div>    </div>  </div></section><section class="mb-5" aria-labelledby="types-title">  <h2 id="types-title" class="section-title h3 mb-3">Browse by property type</h2>  <div class="row g-3">    @for (t of propertyTypes; track t) {      <div class="col-6 col-md-4 col-lg">        <a class="type-tile" [routerLink]="[\'/properties\']" [queryParams]="{ property_type: t }">          <img [src]="t | propertyImage" alt="" loading="lazy">          <span class="type-name">{{ t | titlecase }}</span>        </a>      </div>    }  </div></section><section aria-labelledby="features-title">  <h2 id="features-title" class="section-title h3 mb-3">Everything you need before you buy or sell</h2>  <div class="row g-4">    <div class="col-md-4">      <div class="card h-100 border-0 shadow-sm p-2">        <div class="card-body">          <span class="feature-icon" aria-hidden="true"><i class="bi bi-search"></i></span>          <h3 class="h5 mt-3">Search and filter</h3>          <p class="text-muted">Filter by borough, postcode, type, tenure, bedrooms and price, then sort and page through the results.</p>          <a class="btn btn-outline-primary" routerLink="/properties">Browse properties</a>        </div>      </div>    </div>    <div class="col-md-4">      <div class="card h-100 border-0 shadow-sm p-2">        <div class="card-body">          <span class="feature-icon" aria-hidden="true"><i class="bi bi-clock-history"></i></span>          <h3 class="h5 mt-3">Sales history and reviews</h3>          <p class="text-muted">See every recorded sale of a property and read reviews. Log in to write your own.</p>          @if (auth.isLoggedIn()) {            <a class="btn btn-outline-primary" routerLink="/properties">Find a property to review</a>          } @else {            <a class="btn btn-outline-primary" routerLink="/register">Create an account</a>          }        </div>      </div>    </div>    <div class="col-md-4">      <div class="card h-100 border-0 shadow-sm p-2">        <div class="card-body">          <span class="feature-icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>          <h3 class="h5 mt-3">Market analytics</h3>          <p class="text-muted">Compare average prices by borough and property type, and follow the monthly trend.</p>          @if (auth.isLoggedIn()) {            <a class="btn btn-outline-primary" routerLink="/analytics">View analytics</a>          } @else {            <a class="btn btn-outline-primary" routerLink="/login">Log in to view</a>          }        </div>      </div>    </div>  </div></section></div>'
+    var COMPONENTS = [{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NavbarComponent', 'selector': 'app-navbar'},{'name': 'PropertiesComponent', 'selector': 'app-properties'},{'name': 'PropertyDetailComponent', 'selector': 'app-property-detail'},{'name': 'PropertyFormComponent', 'selector': 'app-property-form'},{'name': 'RegisterComponent', 'selector': 'app-register'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'HomeComponent'};
 </script>

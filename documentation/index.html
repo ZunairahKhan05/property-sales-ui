@@ -104,24 +104,132 @@
                    <div class="content-data">
 
 
-<h1>PropertySalesUi</h1>
-<p>This project was generated using <a href="https://github.com/angular/angular-cli">Angular CLI</a> version 19.2.27.</p>
-<h2>Development server</h2>
-<p>To start a local development server, run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng serve</code></pre></div><p>Once the server is running, open your browser and navigate to <code>http://localhost:4200/</code>. The application will automatically reload whenever you modify any of the source files.</p>
-<h2>Code scaffolding</h2>
-<p>Angular CLI includes powerful code scaffolding tools. To generate a new component, run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng generate component component-name</code></pre></div><p>For a complete list of available schematics (such as <code>components</code>, <code>directives</code>, or <code>pipes</code>), run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng generate --help</code></pre></div><h2>Building</h2>
-<p>To build the project run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng build</code></pre></div><p>This will compile your project and store the build artifacts in the <code>dist/</code> directory. By default, the production build optimizes your application for performance and speed.</p>
-<h2>Running unit tests</h2>
-<p>To execute unit tests with the <a href="https://karma-runner.github.io">Karma</a> test runner, use the following command:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng test</code></pre></div><h2>Running end-to-end tests</h2>
-<p>For end-to-end (e2e) testing, run:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng e2e</code></pre></div><p>Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.</p>
-<h2>Additional Resources</h2>
-<p>For more information on using the Angular CLI, including detailed command references, visit the <a href="https://angular.dev/tools/cli">Angular CLI Overview and Command Reference</a> page.</p>
+<h1>London Property Sales – Angular Front-End</h1>
+<p>COM661 Full Stack Strategies and Development – Coursework 2
+Author: Zunairah Khan</p>
+<p>London Property Sales is a web application for exploring 2026 house sale prices across all 33 London boroughs. It lets people search and filter properties, see each property&#39;s full sales history, read and write reviews, and compare average prices across the city. Administrators can also add, edit and delete properties and their sales.</p>
+<p>The front-end is built with Angular and uses the London Property Sales API (Flask and MongoDB) developed for Coursework 1.</p>
+<hr>
+<h2>Part 1: User guide</h2>
+<h3>Browsing and searching</h3>
+<ol>
+<li>Open the <strong>Home</strong> page and choose a borough and property type, then click <strong>Search</strong>, or click one of the <strong>Browse by property type</strong> pictures.</li>
+<li>On the <strong>Properties</strong> page, narrow the results by borough, postcode, property type, tenure, bedrooms, minimum and maximum price, and choose a sort order.</li>
+<li>Use <strong>Previous</strong> and <strong>Next</strong> to move between pages, and choose 9, 18 or 36 properties per page.</li>
+<li>The search is kept in the address bar, so the browser&#39;s Back button, refreshing the page or sharing the link all keep the same search and page.</li>
+<li>Click <strong>View details</strong> to open a property and see its details, features, sales history and reviews.</li>
+</ol>
+<h3>Your account</h3>
+<ul>
+<li><strong>Register</strong> with a username (3 to 30 letters, numbers or underscores), an email address and a password of at least 8 characters.</li>
+<li><strong>Log in</strong> to write reviews and see <strong>Analytics</strong>. For security, you are logged out automatically when your session expires.</li>
+<li><strong>Log out</strong> from the button in the navigation bar.</li>
+</ul>
+<h3>Reviews</h3>
+<ul>
+<li>When logged in, write one review per property with a rating from 1 to 5 and a comment.</li>
+<li>Edit or delete your own reviews. Administrators can manage all reviews.</li>
+</ul>
+<h3>Market analytics (logged-in users)</h3>
+<ul>
+<li>Compare the average sale price by borough and property type, and follow the monthly price trend. Filter both by borough and property type.</li>
+</ul>
+<h3>Administrator tools</h3>
+<ul>
+<li><strong>Add property</strong> from the navigation bar.</li>
+<li>On a property page, <strong>Edit property</strong>, <strong>Delete property</strong>, and add, edit or delete its <strong>sales</strong>.</li>
+<li>Every delete asks for confirmation first, so nothing is removed by accident.</li>
+</ul>
+<h3>Accessibility</h3>
+<ul>
+<li>A <strong>Skip to main content</strong> link appears on the first press of the Tab key.</li>
+<li>Every field has a label, keyboard focus is always visible, and search results and loading messages are announced to screen readers.</li>
+<li>Animations are turned off if your device is set to reduce motion.</li>
+</ul>
+<hr>
+<h2>Part 2: Developer guide</h2>
+<h3>Technology</h3>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Area</th><th>Technology</th></tr>
+</thead>
+<tbody>
+<tr><td>Framework</td><td>Angular 19 (standalone components, <code>@if</code> / <code>@for</code> control flow)</td></tr>
+<tr><td>Styling</td><td>Bootstrap 5, Bootstrap Icons, Google Fonts (Inter, Playfair Display)</td></tr>
+<tr><td>HTTP</td><td>Angular <code>HttpClient</code> with Observables and a functional HTTP interceptor</td></tr>
+<tr><td>Testing</td><td>Jasmine and Karma (40 unit tests)</td></tr>
+<tr><td>Documentation</td><td>Compodoc</td></tr>
+</tbody>
+</table>
+<h3>Prerequisites</h3>
+<ol>
+<li>Node.js and npm</li>
+<li>Angular CLI 19: <code>npm install -g @angular/cli@19</code></li>
+<li>The London Property Sales API running at <code>http://127.0.0.1:5001</code>, with MongoDB running</li>
+</ol>
+<h3>Getting started</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm install
+ng serve</code></pre></div><p>Then open <code>http://localhost:4200</code>. The API address is set in <code>src/app/shared/constants.ts</code> (<code>API_URL</code>).</p>
+<h3>Commands</h3>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Command</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ng serve</code></td><td>Run the app at <code>http://localhost:4200</code></td></tr>
+<tr><td><code>ng test --watch=false --code-coverage</code></td><td>Run all unit tests once and create a coverage report in <code>coverage/</code></td></tr>
+<tr><td><code>npm run compodoc</code></td><td>Generate this documentation in <code>documentation/</code></td></tr>
+<tr><td><code>ng build</code></td><td>Build the app for production into <code>dist/</code></td></tr>
+</tbody>
+</table>
+<h3>Project structure</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">src/app/
+  components/
+    home/                 Home page with quick search and browse by type
+    properties/           Search, filters, sorting and pagination
+    property-detail/      Details, sales history and reviews (with admin tools)
+    property-form/        Add and edit a property (admin)
+    analytics/            Average price and monthly trend
+    login/  register/     User accounts
+    navbar/  footer/      Site navigation and footer
+    confirm-dialog/       Accessible confirmation dialog
+  services/
+    web.service.ts        All calls to the API (properties, sales, reviews, analytics)
+    auth.service.ts       Login, register, logout and the stored session
+    confirm.service.ts    Opens the confirm dialog and returns the user&#39;s answer
+  interceptors/
+    auth.interceptor.ts   Adds the token header and handles expired sessions
+  guards/
+    auth.guard.ts         authGuard (logged-in users) and adminGuard (admins only)
+  pipes/
+    property-icon.pipe.ts   Chooses an icon for each property type
+    property-image.pipe.ts  Chooses an illustrative photo for each property type
+  shared/
+    constants.ts          API address, boroughs, property types, tenures and sort options
+public/images/            Illustrative photos</code></pre></div><h3>Routes</h3>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Path</th><th>Page</th><th>Access</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/</code></td><td>Home</td><td>Everyone</td></tr>
+<tr><td><code>/properties</code></td><td>Search and results</td><td>Everyone</td></tr>
+<tr><td><code>/properties/:id</code></td><td>Property detail</td><td>Everyone</td></tr>
+<tr><td><code>/properties/new</code></td><td>Add property</td><td>Admin (<code>adminGuard</code>)</td></tr>
+<tr><td><code>/properties/:id/edit</code></td><td>Edit property</td><td>Admin (<code>adminGuard</code>)</td></tr>
+<tr><td><code>/analytics</code></td><td>Market analytics</td><td>Logged in (<code>authGuard</code>)</td></tr>
+<tr><td><code>/login</code>, <code>/register</code></td><td>Accounts</td><td>Everyone</td></tr>
+</tbody>
+</table>
+<h3>How it talks to the API</h3>
+<ul>
+<li><strong>WebService</strong> sends every request and returns Observables that components subscribe to. GET requests send filters and pagination (<code>pn</code>, <code>ps</code>) as <strong>query-string parameters</strong>; POST and PUT requests send <strong>form data</strong> in the body.</li>
+<li><strong>AuthService</strong> logs in with a <strong>Basic Auth header</strong>, then stores the returned token, username and role in <code>localStorage</code>.</li>
+<li><strong>authInterceptor</strong> adds the token to every request as the <strong><code>x-access-token</code> header</strong>. If the API answers <strong>401</strong>, it clears the session and sends the user to the login page.</li>
+<li><strong>authGuard</strong> and <strong>adminGuard</strong> stop users opening pages they are not allowed to see.</li>
+</ul>
+<h3>Data</h3>
+<p>Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0. Bedrooms, bathrooms, floor area and features are generated sample data. Property photos are illustrative, from Unsplash.</p>
 
 
 
